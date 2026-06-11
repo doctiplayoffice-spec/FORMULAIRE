@@ -96,6 +96,7 @@ body {
     color: var(--dark-800);
     min-height: 100vh;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     overflow-x: hidden;
@@ -394,28 +395,83 @@ body.loaded .form-container {
 }
 
 /* --- Step Indicators (SaaS Style Pills) --- */
-.step-indicator-container {
+.steps-indicators {
     display: flex;
     justify-content: space-between;
-    gap: 8px;
+    gap: 16px;
     width: 100%;
+    margin-top: 8px;
 }
 
 .step-indicator {
     flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* The progress bar line */
+.step-indicator::before {
+    content: '';
+    display: block;
     height: 6px;
     background-color: var(--light-300);
     border-radius: var(--radius-full);
     transition: all var(--transition-normal);
+    width: 100%;
 }
 
-.step-indicator.active {
+.step-indicator.active::before {
     background-color: var(--primary);
     box-shadow: 0 0 10px hsla(var(--primary-hue), 95%, 50%, 0.3);
 }
 
-.step-indicator.completed {
+.step-indicator.completed::before {
     background-color: var(--success);
+}
+
+.indicator-dot {
+    display: none; /* We don't need a separate dot, the bar represents the step state */
+}
+
+.indicator-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--dark-500);
+    text-align: right;
+    transition: color var(--transition-fast);
+    white-space: nowrap;
+}
+
+.step-indicator.active .indicator-label {
+    color: var(--primary);
+}
+
+.step-indicator.completed .indicator-label {
+    color: var(--success);
+}
+
+@media (max-width: 768px) {
+    .steps-indicators {
+        gap: 8px;
+    }
+    .indicator-label {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 600px) {
+    /* Mute non-active labels on small mobile screens to prevent text overlap */
+    .indicator-label {
+        display: none;
+    }
+    .step-indicator.active .indicator-label {
+        display: block;
+        font-size: 12px;
+        margin-top: 4px;
+        text-align: center;
+        width: 100%;
+    }
 }
 
 /* --- Progress Bar --- */
@@ -512,12 +568,22 @@ body.loaded .form-container {
     position: relative;
     display: flex;
     align-items: center;
+    width: 100%;
+}
+
+.input-icon {
+    position: absolute;
+    right: 20px;
+    color: var(--dark-500);
+    font-size: 18px;
+    pointer-events: none;
+    z-index: 2;
 }
 
 .input-wrapper input[type="text"],
 .input-wrapper input[type="date"] {
     width: 100%;
-    padding: 18px 24px;
+    padding: 18px 54px 18px 24px;
     font-family: var(--font-primary);
     font-size: 16px;
     font-weight: 500;
@@ -528,6 +594,17 @@ body.loaded .form-container {
     transition: all var(--transition-fast);
     outline: none;
     box-shadow: var(--shadow-sm);
+}
+
+/* Hide native Chrome date picker indicator visually but keep it clickable over our custom icon */
+.input-wrapper input[type="date"]::-webkit-calendar-picker-indicator {
+    position: absolute;
+    right: 20px;
+    width: 24px;
+    height: 24px;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 3;
 }
 
 .input-wrapper input[type="text"]::placeholder {
@@ -961,45 +1038,4 @@ button {
     text-align: center;
 }
 
-/* ==========================================================================
-   DOCTOR DASHBOARD QUICK ACCESS
-   ========================================================================== */
 
-.admin-access {
-    margin-top: 40px;
-    text-align: center;
-    width: 100%;
-    z-index: 1;
-    position: relative;
-}
-
-.admin-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--dark-500);
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 700;
-    padding: 10px 20px;
-    border-radius: var(--radius-full);
-    background-color: rgba(255, 255, 255, 0.4);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    transition: all var(--transition-normal);
-}
-
-@media (prefers-color-scheme: dark) {
-    .admin-link {
-        background-color: rgba(30, 41, 59, 0.4);
-        border: 1px solid rgba(255, 255, 255, 0.05);
-    }
-}
-
-.admin-link:hover {
-    color: var(--primary);
-    background-color: var(--light-100);
-    border-color: var(--primary);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-sm);
-}
