@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استبيان جودة الحياة لمرضى سرطان البروستات</title>
+    <!-- Google Fonts: Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Translucent Overlay -->
+    <div class="bg-overlay" id="bgOverlay"></div>
+
+    <!-- Splash Screen / Loader -->
+    <div class="splash-screen" id="splashScreen">
+        <div class="splash-content">
+            <img src="logo.png" alt="Logo" class="splash-logo">
+            <p class="splash-slogan" dir="ltr">Une clinique engagée ayant fait de l’humain sa priorité.</p>
+            <div class="charging-loader">
+                <div class="charging-bar"></div>
+            </div>
+            <p class="splash-loading-text">جاري التحميل...</p>
+        </div>
+    </div>
+
+    <div class="background-decorations">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="form-container">
+        <!-- Progress Bar Header -->
+        <header class="form-header">
+            <div class="brand-wrapper">
+                <div class="brand">
+                    <i class="fa-solid fa-heart-pulse logo-icon"></i>
+                    <span class="brand-name">استبيان جودة الحياة</span>
+                </div>
+                <div class="partner-logo">
+                    <img src="logo.png" alt="Logo" class="custom-logo">
+                </div>
+            </div>
+            <div class="steps-progress">
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" id="progressBar"></div>
+                </div>
+                <div class="steps-indicators">
+                    <div class="step-indicator active" data-step="1">
+                        <span class="indicator-dot"></span>
+                        <span class="indicator-label">معلومات عامة</span>
+                    </div>
+                    <div class="step-indicator" data-step="2">
+                        <span class="indicator-dot"></span>
+                        <span class="indicator-label">الحالة البولية</span>
+                    </div>
+                    <div class="step-indicator" data-step="3">
+                        <span class="indicator-dot"></span>
+                        <span class="indicator-label">عادات الخروج</span>
+                    </div>
+                    <div class="step-indicator" data-step="4">
+                        <span class="indicator-dot"></span>
+                        <span class="indicator-label">القدرة الجنسية</span>
+                    </div>
+                    <div class="step-indicator" data-step="5">
+                        <span class="indicator-dot"></span>
+                        <span class="indicator-label">الحالة الهرمونية والرضا العام</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Form Elements -->
+        <form id="multiStepForm" novalidate>
+            
+            <!-- STEP 1: معلومات عامة -->
+            <section class="form-step active" data-step="1" id="step1">
+                <div class="step-title-group">
+                    <span class="step-badge">القسم 1 من 5</span>
+                    <h2 class="step-title">معلومات عامة</h2>
+                    <p class="step-subtitle">هاد االستبيان مصمم باش نقيسو جودة الحياة عند الناس لي عندهم سرطان البروستات. باش تكون النتائج دقيقة، مهم بزاف تجاوب على كاع األسئلة بكل صراحة وأمانة. كاع المعلومات لي فهاد االستبيان غتبقى سرية ومحمية فملفك الطبي.</p>
+                </div>
+
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label for="todayDate" class="field-label">● تاريخ اليوم :</label>
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-calendar input-icon"></i>
+                            <input type="date" id="todayDate" name="todayDate" required>
+                            <span class="validation-status"></span>
+                        </div>
+                        <span class="error-message">يرجى اختيار تاريخ اليوم.</span>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="fullName" class="field-label">● (اإلسم اختياري) :</label>
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-user input-icon"></i>
+                            <input type="text" id="fullName" name="fullName" placeholder="اكتب اسمك هنا إذا أردت">
+                            <span class="validation-status"></span>
+                        </div>
+                    </div>
+
+                    <div class="input-group full-width">
+                        <label for="birthDate" class="field-label">● تاريخ االزدياد :</label>
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-calendar-days input-icon"></i>
+                            <input type="date" id="birthDate" name="birthDate" required>
+                            <span class="validation-status"></span>
+                        </div>
+                        <span class="error-message">يرجى اختيار تاريخ الازدياد.</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STEP 2: الحالة البولية -->
+            <section class="form-step" data-step="2" id="step2">
+                <div class="step-title-group">
+                    <span class="step-badge">القسم 2 من 5</span>
+                    <h2 class="step-title">الحالة البولية</h2>
+                    <p class="step-subtitle">هاد القسم كيهضر على العادات ديالك فالبول. تفكر غير داكشي لي وقع فاألسابيع 4 األخيرة.</p>
+                </div>
+
+                <div class="questions-list">
+                    <!-- Q1 -->
+                    <div class="input-group radio-group">
+                        <span class="field-label">فاألسابيع 4 األخيرة، شحال من مرة سال منك البول بال ما تحس؟</span>
+                        <div class="options-vertical">
+                            <label class="option-row">
+                                <input type="radio" name="urinary_leak" value="1" required>
+                                <span class="custom-radio"></span>
+                                <span class="option-label">كتر من مرة فالنهار (1)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="urinary_leak" value="2">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">مرة فالنهار (2)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="urinary_leak" value="3">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">كتر من مرة فالسيمانة (3)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="urinary_leak" value="4">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">مرة فالسيمانة (4)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="urinary_leak" value="rarely">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">نادرًا</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="urinary_leak" value="5">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">وال كاعما كيوقع (5)</span>
+                            </label>
+                        </div>
+                        <span class="error-message">يرجى اختيار إجابة لهذا السؤال.</span>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="input-group radio-group">
+                        <span class="field-label">فاألسابيع 4 األخيرة، شحال من مرة بلتي الدم؟</span>
+                        <div class="options-vertical">
+                            <label class="option-row">
+                                <input type="radio" name="blood_in_urine" value="1" required>
+                                <span class="custom-radio"></span>
+                                <span class="option-label">كتر من مرة فالنهار (1)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="blood_in_urine" value="2">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">مرة فالنهار (2)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="blood_in_urine" value="3">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">كتر من مرة فالسيمانة (3)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="blood_in_urine" value="4">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">مرة فالسيمانة (4)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="blood_in_urine" value="rarely">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">نادرًا</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="blood_in_urine" value="5">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">وال كاعما كيوقع (5)</span>
+                            </label>
+                        </div>
+                        <span class="error-message">يرجى اختيار إجابة لهذا السؤال.</span>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="input-group radio-group">
+                        <span class="field-label">شحال من مرة جاك الحريق وال الحرقة فاش كنتي كتبول؟</span>
+                        <div class="options-vertical">
+                            <label class="option-row">
+                                <input type="radio" name="pain_during_urination" value="1" required>
+                                <span class="custom-radio"></span>
+                                <span class="option-label">كتر من مرة فالنهار (1)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="pain_during_urination" value="2">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">مرة فالنهار (2)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="pain_during_urination" value="3">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">كتر من مرة فالسيمانة (3)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="pain_during_urination" value="4">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">مرة فالسيمانة (4)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="pain_during_urination" value="rarely">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">نادرًا</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="pain_during_urination" value="5">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">وال كاعما كيوقع (5)</span>
+                            </label>
+                        </div>
+                        <span class="error-message">يرجى اختيار إجابة لهذا السؤال.</span>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="input-group radio-group">
+                        <span class="field-label">شنو هي الحالة لي كتوصف التحكم ديالك فالبول؟</span>
+                        <div class="options-vertical">
+                            <label class="option-row">
+                                <input type="radio" name="urinary_control" value="1" required>
+                                <span class="custom-radio"></span>
+                                <span class="option-label">ما كنحكمش فالبول بمرة (1)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="urinary_control" value="2">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">البول كيقطر مني بزاف (2)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="urinary_control" value="3">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">البول كيقطر مني مرة مرة (3)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="urinary_control" value="4">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">كنتحكم فالبول بشكل كامل (4)</span>
+                            </label>
+                        </div>
+                        <span class="error-message">يرجى اختيار إجابة لهذا السؤال.</span>
+                    </div>
+
+                    <!-- Q5 -->
+                    <div class="input-group radio-group">
+                        <span class="field-label">شحال من كوش ديال الكبار كنتي كتحتاج فالنهار باش تتحكم فالبول؟</span>
+                        <div class="options-vertical">
+                            <label class="option-row">
+                                <input type="radio" name="pads_needed" value="0" required>
+                                <span class="custom-radio"></span>
+                                <span class="option-label">حتى وحدة (0)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="pads_needed" value="1">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">كوش وحدة (1)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="pads_needed" value="2">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">جوج كوشات (2)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="pads_needed" value="3">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">تالتة وال كتر (3)</span>
+                            </label>
+                        </div>
+                        <span class="error-message">يرجى اختيار إجابة لهذا السؤال.</span>
+                    </div>
+
+                    <!-- Q6: Grid -->
+                    <div class="input-group grid-group">
+                        <span class="field-label">شحال كيشكل ليك هادشي من مشكل؟</span>
+                        <div class="grid-scroll-container">
+                            <table class="grid-table" data-grid="urinary_problems">
+                                <thead>
+                                    <tr>
+                                        <th>العرض</th>
+                                        <th>ماشي مشكل 0</th>
+                                        <th>مشكل صغير بزاف 1</th>
+                                        <th>مشكل صغير 2</th>
+                                        <th>مشكل متوسط 3</th>
+                                        <th>مشكل كبير 4</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr data-row="drip">
+                                        <td class="row-label">أ. تقطار البول</td>
+                                        <td><input type="radio" name="u_prob_drip" value="0" required></td>
+                                        <td><input type="radio" name="u_prob_drip" value="1"></td>
+                                        <td><input type="radio" name="u_prob_drip" value="2"></td>
+                                        <td><input type="radio" name="u_prob_drip" value="3"></td>
+                                        <td><input type="radio" name="u_prob_drip" value="4"></td>
+                                    </tr>
+                                    <tr data-row="pain">
+                                        <td class="row-label">ب. حريق وال حرقة البول</td>
+                                        <td><input type="radio" name="u_prob_pain" value="0" required></td>
+                                        <td><input type="radio" name="u_prob_pain" value="1"></td>
+                                        <td><input type="radio" name="u_prob_pain" value="2"></td>
+                                        <td><input type="radio" name="u_prob_pain" value="3"></td>
+                                        <td><input type="radio" name="u_prob_pain" value="4"></td>
+                                    </tr>
+                                    <tr data-row="blood">
+                                        <td class="row-label">ج. الدم فالبول</td>
+                                        <td><input type="radio" name="u_prob_blood" value="0" required></td>
+                                        <td><input type="radio" name="u_prob_blood" value="1"></td>
+                                        <td><input type="radio" name="u_prob_blood" value="2"></td>
+                                        <td><input type="radio" name="u_prob_blood" value="3"></td>
+                                        <td><input type="radio" name="u_prob_blood" value="4"></td>
+                                    </tr>
+                                    <tr data-row="weak_stream">
+                                        <td class="row-label">د. البول كيخرج ضعيف وال المثانة ما كتخواش كاملة</td>
+                                        <td><input type="radio" name="u_prob_weak" value="0" required></td>
+                                        <td><input type="radio" name="u_prob_weak" value="1"></td>
+                                        <td><input type="radio" name="u_prob_weak" value="2"></td>
+                                        <td><input type="radio" name="u_prob_weak" value="3"></td>
+                                        <td><input type="radio" name="u_prob_weak" value="4"></td>
+                                    </tr>
+                                    <tr data-row="nocturia">
+                                        <td class="row-label">هـ. كتفيق بليل باش تبول</td>
+                                        <td><input type="radio" name="u_prob_nocturia" value="0" required></td>
+                                        <td><input type="radio" name="u_prob_nocturia" value="1"></td>
+                                        <td><input type="radio" name="u_prob_nocturia" value="2"></td>
+                                        <td><input type="radio" name="u_prob_nocturia" value="3"></td>
+                                        <td><input type="radio" name="u_prob_nocturia" value="4"></td>
+                                    </tr>
+                                    <tr data-row="frequency">
+                                        <td class="row-label">و. كتحتاج تبول بزاف من مرة فالنهار</td>
+                                        <td><input type="radio" name="u_prob_freq" value="0" required></td>
+                                        <td><input type="radio" name="u_prob_freq" value="1"></td>
+                                        <td><input type="radio" name="u_prob_freq" value="2"></td>
+                                        <td><input type="radio" name="u_prob_freq" value="3"></td>
+                                        <td><input type="radio" name="u_prob_freq" value="4"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <span class="error-message">يرجى الإجابة عن جميع الأسطر في الجدول.</span>
+                    </div>
+
+                    <!-- Q7 -->
+                    <div class="input-group radio-group">
+                        <span class="field-label">بصفة عامة، شحال كانت حالتك البولية كتشكل ليك مشكل؟</span>
+                        <div class="options-vertical">
+                            <label class="option-row">
+                                <input type="radio" name="urinary_general_bother" value="1" required>
+                                <span class="custom-radio"></span>
+                                <span class="option-label">ماشي مشكل (1)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="urinary_general_bother" value="2">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">مشكل صغير بزاف (2)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="urinary_general_bother" value="3">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">مشكل صغير (3)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="urinary_general_bother" value="4">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">مشكل متوسط (4)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="urinary_general_bother" value="5">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">مشكل كبير (5)</span>
+                            </label>
+                        </div>
+                        <span class="error-message">يرجى اختيار إجابة لهذا السؤال.</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STEP 3: عادات الخروج -->
+            <section class="form-step" data-step="3" id="step3">
+                <div class="step-title-group">
+                    <span class="step-badge">القسم 3 من 5</span>
+                    <h2 class="step-title">عادات الخروج</h2>
+                    <p class="step-subtitle">هاد القسم كيهضر على الخروج (البراز) والحريق فالكرش فاألسابيع 4 األخيرة.</p>
+                </div>
+
+                <div class="questions-list">
+                    <!-- Q1 -->
+                    <div class="input-group radio-group">
+                        <span class="field-label">شحال من مرة حسيتي بالزربة باش تمشي للطواليت؟</span>
+                        <div class="options-vertical">
+                            <label class="option-row">
+                                <input type="radio" name="bowel_urgency" value="1" required>
+                                <span class="custom-radio"></span>
+                                <span class="option-label">كتر من مرة فالنهار (1)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="bowel_urgency" value="2">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">مرة فالنهار (2)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="bowel_urgency" value="3">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">كتر من مرة فالسيمانة (3)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="bowel_urgency" value="4">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">مرة فالسيمانة (4)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="bowel_urgency" value="5">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">نادرًا (5)</span>
+                            </label>
+                        </div>
+                        <span class="error-message">يرجى اختيار إجابة لهذا السؤال.</span>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="input-group radio-group">
+                        <span class="field-label">شحال من مرة سال منك الخروج بال ما تحس؟</span>
+                        <div class="options-vertical">
+                            <label class="option-row">
+                                <input type="radio" name="bowel_leak" value="1" required>
+                                <span class="custom-radio"></span>
+                                <span class="option-label">كتر من مرة فالنهار (1)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="bowel_leak" value="2">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">مرة فالنهار (2)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="bowel_leak" value="3">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">كتر من مرة فالسيمانة (3)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="bowel_leak" value="4">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">مرة فالسيمانة (4)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="bowel_leak" value="5">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">نادرًا (5)</span>
+                            </label>
+                        </div>
+                        <span class="error-message">يرجى اختيار إجابة لهذا السؤال.</span>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="input-group radio-group">
+                        <span class="field-label">شحال من مرة كان الخروج جاري (إسهال)؟</span>
+                        <div class="options-vertical">
+                            <label class="option-row">
+                                <input type="radio" name="diarrhea" value="1" required>
+                                <span class="custom-radio"></span>
+                                <span class="option-label">كاعما كيوقع (1)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="diarrhea" value="2">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">نادرًا (2)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="diarrhea" value="3">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">مرة مرة (3)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="diarrhea" value="4">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">بزاف دالمرات (4)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="diarrhea" value="5">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">ديما (5)</span>
+                            </label>
+                        </div>
+                        <span class="error-message">يرجى اختيار إجابة لهذا السؤال.</span>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="input-group radio-group">
+                        <span class="field-label">شحال من مرة كان الدم فالخروج؟</span>
+                        <div class="options-vertical">
+                            <label class="option-row">
+                                <input type="radio" name="blood_in_stool" value="1" required>
+                                <span class="custom-radio"></span>
+                                <span class="option-label">كاعما كيوقع (1)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="blood_in_stool" value="2">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">نادرًا (2)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="blood_in_stool" value="3">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">مرة مرة (3)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="blood_in_stool" value="4">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">بزاف دالمرات (4)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="blood_in_stool" value="5">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">ديما (5)</span>
+                            </label>
+                        </div>
+                        <span class="error-message">يرجى اختيار إجابة لهذا السؤال.</span>
+                    </div>
+
+                    <!-- Q5 -->
+                    <div class="input-group radio-group">
+                        <span class="field-label">شحال من مرة كان الخروج كيألمك؟</span>
+                        <div class="options-vertical">
+                            <label class="option-row">
+                                <input type="radio" name="painful_bowel" value="1" required>
+                                <span class="custom-radio"></span>
+                                <span class="option-label">كاعما كيوقع (1)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="painful_bowel" value="2">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">نادرًا (2)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="painful_bowel" value="3">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">مرة مرة (3)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="painful_bowel" value="4">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">بزاف دالمرات (4)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="painful_bowel" value="5">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">ديما (5)</span>
+                            </label>
+                        </div>
+                        <span class="error-message">يرجى اختيار إجابة لهذا السؤال.</span>
+                    </div>
+
+                    <!-- Q6 -->
+                    <div class="input-group radio-group">
+                        <span class="field-label">شحال من مرة كنتي كتخرج فنهار عادي؟</span>
+                        <div class="options-vertical">
+                            <label class="option-row">
+                                <input type="radio" name="bowel_frequency" value="1" required>
+                                <span class="custom-radio"></span>
+                                <span class="option-label">جوج مرات وال قل (1)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="bowel_frequency" value="2">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">تالتة حتى ربعة (2)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="bowel_frequency" value="3">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">خمسة وال كتر (3)</span>
+                            </label>
+                        </div>
+                        <span class="error-message">يرجى اختيار إجابة لهذا السؤال.</span>
+                    </div>
+
+                    <!-- Q7 -->
+                    <div class="input-group radio-group">
+                        <span class="field-label">شحال من مرة جاك الوجع فالكرش وال فالمخرج؟</span>
+                        <div class="options-vertical">
+                            <label class="option-row">
+                                <input type="radio" name="abdominal_pain" value="1" required>
+                                <span class="custom-radio"></span>
+                                <span class="option-label">كتر من مرة فالنهار (1)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="abdominal_pain" value="2">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">مرة فالنهار (2)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="abdominal_pain" value="3">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">كتر من مرة فالسيمانة (3)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="abdominal_pain" value="4">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">مرة فالسيمانة (4)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="abdominal_pain" value="5">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">نادرًا (5)</span>
+                            </label>
+                        </div>
+                        <span class="error-message">يرجى اختيار إجابة لهذا السؤال.</span>
+                    </div>
+
+                    <!-- Q8: Grid -->
+                    <div class="input-group grid-group">
+                        <span class="field-label">عادات الخروج - شحال كيشكل ليك هادشي من مشكل؟ (من 0 لـ 4)</span>
+                        <div class="grid-scroll-container">
+                            <table class="grid-table" data-grid="bowel_problems">
+                                <thead>
+                                    <tr>
+                                        <th>المشكل</th>
+                                        <th>0</th>
+                                        <th>1</th>
+                                        <th>2</th>
+                                        <th>3</th>
+                                        <th>4</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr data-row="urgency">
+                                        <td class="row-label">أ الزربة للخروج</td>
+                                        <td><input type="radio" name="b_prob_urgency" value="0" required></td>
+                                        <td><input type="radio" name="b_prob_urgency" value="1"></td>
+                                        <td><input type="radio" name="b_prob_urgency" value="2"></td>
+                                        <td><input type="radio" name="b_prob_urgency" value="3"></td>
+                                        <td><input type="radio" name="b_prob_urgency" value="4"></td>
+                                    </tr>
+                                    <tr data-row="frequency">
+                                        <td class="row-label">ب كثرة الخروج</td>
+                                        <td><input type="radio" name="b_prob_freq" value="0" required></td>
+                                        <td><input type="radio" name="b_prob_freq" value="1"></td>
+                                        <td><input type="radio" name="b_prob_freq" value="2"></td>
+                                        <td><input type="radio" name="b_prob_freq" value="3"></td>
+                                        <td><input type="radio" name="b_prob_freq" value="4"></td>
+                                    </tr>
+                                    <tr data-row="watery">
+                                        <td class="row-label">ج خروج جاري</td>
+                                        <td><input type="radio" name="b_prob_watery" value="0" required></td>
+                                        <td><input type="radio" name="b_prob_watery" value="1"></td>
+                                        <td><input type="radio" name="b_prob_watery" value="2"></td>
+                                        <td><input type="radio" name="b_prob_watery" value="3"></td>
+                                        <td><input type="radio" name="b_prob_watery" value="4"></td>
+                                    </tr>
+                                    <tr data-row="control">
+                                        <td class="row-label">د ما كتحكمش فالخروج</td>
+                                        <td><input type="radio" name="b_prob_control" value="0" required></td>
+                                        <td><input type="radio" name="b_prob_control" value="1"></td>
+                                        <td><input type="radio" name="b_prob_control" value="2"></td>
+                                        <td><input type="radio" name="b_prob_control" value="3"></td>
+                                        <td><input type="radio" name="b_prob_control" value="4"></td>
+                                    </tr>
+                                    <tr data-row="blood">
+                                        <td class="row-label">هـ الدم فالخروج</td>
+                                        <td><input type="radio" name="b_prob_blood" value="0" required></td>
+                                        <td><input type="radio" name="b_prob_blood" value="1"></td>
+                                        <td><input type="radio" name="b_prob_blood" value="2"></td>
+                                        <td><input type="radio" name="b_prob_blood" value="3"></td>
+                                        <td><input type="radio" name="b_prob_blood" value="4"></td>
+                                    </tr>
+                                    <tr data-row="rectal_pain">
+                                        <td class="row-label">و الوجع فالمخرج</td>
+                                        <td><input type="radio" name="b_prob_pain" value="0" required></td>
+                                        <td><input type="radio" name="b_prob_pain" value="1"></td>
+                                        <td><input type="radio" name="b_prob_pain" value="2"></td>
+                                        <td><input type="radio" name="b_prob_pain" value="3"></td>
+                                        <td><input type="radio" name="b_prob_pain" value="4"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <span class="error-message">يرجى الإجابة عن جميع الأسطر في الجدول.</span>
+                    </div>
+
+                    <!-- Q9 -->
+                    <div class="input-group radio-group">
+                        <span class="field-label">بصفة عامة، شحال كانت عادات الخروج كتشكل ليك مشكل؟</span>
+                        <div class="options-vertical">
+                            <label class="option-row">
+                                <input type="radio" name="bowel_general_bother" value="1" required>
+                                <span class="custom-radio"></span>
+                                <span class="option-label">ماشي مشكل (1)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="bowel_general_bother" value="2">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">مشكل صغير بزاف (2)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="bowel_general_bother" value="3">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">مشكل صغير (3)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="bowel_general_bother" value="4">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">مشكل متوسط (4)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="bowel_general_bother" value="5">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">مشكل كبير (5)</span>
+                            </label>
+                        </div>
+                        <span class="error-message">يرجى اختيار إجابة لهذا السؤال.</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STEP 4: القدرة الجنسية -->
+            <section class="form-step" data-step="4" id="step4">
+                <div class="step-title-group">
+                    <span class="step-badge">القسم 4 من 5</span>
+                    <h2 class="step-title">القدرة الجنسية</h2>
+                    <p class="step-subtitle">هاد القسم على القدرة والرضا الجنسي فاألسابيع 4 األخيرة.</p>
+                </div>
+
+                <div class="questions-list">
+                    <!-- Q1: Grid -->
+                    <div class="input-group grid-group">
+                        <span class="field-label">كيفاش كتقيم هاد الحوايج؟ (1 : مزيانة بزاف | 5 : عيانة بزاف)</span>
+                        <div class="grid-scroll-container">
+                            <table class="grid-table" data-grid="sexual_ratings">
+                                <thead>
+                                    <tr>
+                                        <th>الجانب</th>
+                                        <th>1</th>
+                                        <th>2</th>
+                                        <th>3</th>
+                                        <th>4</th>
+                                        <th>5</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr data-row="desire">
+                                        <td class="row-label">أ الرغبة الجنسية</td>
+                                        <td><input type="radio" name="s_rate_desire" value="1" required></td>
+                                        <td><input type="radio" name="s_rate_desire" value="2"></td>
+                                        <td><input type="radio" name="s_rate_desire" value="3"></td>
+                                        <td><input type="radio" name="s_rate_desire" value="4"></td>
+                                        <td><input type="radio" name="s_rate_desire" value="5"></td>
+                                    </tr>
+                                    <tr data-row="erection">
+                                        <td class="row-label">ب القدرة على االنتصاب</td>
+                                        <td><input type="radio" name="s_rate_erection" value="1" required></td>
+                                        <td><input type="radio" name="s_rate_erection" value="2"></td>
+                                        <td><input type="radio" name="s_rate_erection" value="3"></td>
+                                        <td><input type="radio" name="s_rate_erection" value="4"></td>
+                                        <td><input type="radio" name="s_rate_erection" value="5"></td>
+                                    </tr>
+                                    <tr data-row="orgasm">
+                                        <td class="row-label">ج القدرة على الوصول للنشوة</td>
+                                        <td><input type="radio" name="s_rate_orgasm" value="1" required></td>
+                                        <td><input type="radio" name="s_rate_orgasm" value="2"></td>
+                                        <td><input type="radio" name="s_rate_orgasm" value="3"></td>
+                                        <td><input type="radio" name="s_rate_orgasm" value="4"></td>
+                                        <td><input type="radio" name="s_rate_orgasm" value="5"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <span class="error-message">يرجى الإجابة عن جميع الأسطر في الجدول.</span>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="input-group radio-group">
+                        <span class="field-label">كيفاش كانت جودة االنتصاب؟</span>
+                        <div class="options-vertical">
+                            <label class="option-row">
+                                <input type="radio" name="erection_quality" value="1" required>
+                                <span class="custom-radio"></span>
+                                <span class="option-label">والو (1)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="erection_quality" value="2">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">ما كافيش للجنس (2)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="erection_quality" value="3">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">كافي غير للمداعبة (3)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="erection_quality" value="4">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">كافي للجماع (4)</span>
+                            </label>
+                        </div>
+                        <span class="error-message">يرجى اختيار إجابة لهذا السؤال.</span>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="input-group radio-group">
+                        <span class="field-label">شحال من مرة كان كيوقع انتصاب فاش كنتي كتحتاجو؟</span>
+                        <div class="options-vertical">
+                            <label class="option-row">
+                                <input type="radio" name="erection_frequency" value="1" required>
+                                <span class="custom-radio"></span>
+                                <span class="option-label">حتى مرة (1)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="erection_frequency" value="2">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">قل من نص المرات (2)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="erection_frequency" value="3">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">نص المرات تقريبًا (3)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="erection_frequency" value="4">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">كتر من نص المرات (4)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="erection_frequency" value="5">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">ديما (5)</span>
+                            </label>
+                        </div>
+                        <span class="error-message">يرجى اختيار إجابة لهذا السؤال.</span>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="input-group radio-group">
+                        <span class="field-label">شحال من مرة فقتي بانتصاب فالصباح وال بليل؟</span>
+                        <div class="options-vertical">
+                            <label class="option-row">
+                                <input type="radio" name="morning_erection" value="1" required>
+                                <span class="custom-radio"></span>
+                                <span class="option-label">حتى مرة (1)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="morning_erection" value="2">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">قل من مرة فالسيمانة (2)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="morning_erection" value="3">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">مرة فالسيمانة (3)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="morning_erection" value="4">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">جوج حتى تالتة فالسيمانة (4)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="morning_erection" value="5">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">يوميًا (5)</span>
+                            </label>
+                        </div>
+                        <span class="error-message">يرجى اختيار إجابة لهذا السؤال.</span>
+                    </div>
+
+                    <!-- Q5 -->
+                    <div class="input-group radio-group">
+                        <span class="field-label">شحال من مرة مارستي أي نشاط جنسي (مداعبة، جماع...)؟</span>
+                        <div class="options-vertical">
+                            <label class="option-row">
+                                <input type="radio" name="sexual_activity" value="1" required>
+                                <span class="custom-radio"></span>
+                                <span class="option-label">حتى مرة (1)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="sexual_activity" value="2">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">مرة فاألسابيع 4 األخيرة (2)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="sexual_activity" value="3">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">مرة فالسيمانة (3)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="sexual_activity" value="4">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">جوج حتى تالتة فالسيمانة (4)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="sexual_activity" value="5">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">يوميًا (5)</span>
+                            </label>
+                        </div>
+                        <span class="error-message">يرجى اختيار إجابة لهذا السؤال.</span>
+                    </div>
+
+                    <!-- Q6 -->
+                    <div class="input-group radio-group">
+                        <span class="field-label">شحال من مرة مارستي الجماع (اإليالج)؟</span>
+                        <div class="options-vertical">
+                            <label class="option-row">
+                                <input type="radio" name="intercourse" value="1" required>
+                                <span class="custom-radio"></span>
+                                <span class="option-label">حتى مرة (1)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="intercourse" value="2">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">مرة فاألسابيع 4 األخيرة (2)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="intercourse" value="3">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">مرة فالسيمانة (3)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="intercourse" value="4">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">جوج حتى تالتة فالسيمانة (4)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="intercourse" value="5">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">يوميًا (5)</span>
+                            </label>
+                        </div>
+                        <span class="error-message">يرجى اختيار إجابة لهذا السؤال.</span>
+                    </div>
+
+                    <!-- Q7 -->
+                    <div class="input-group radio-group">
+                        <span class="field-label">بصفة عامة، كيفاش كتقيم القدرة الجنسية ديالك؟</span>
+                        <div class="options-vertical">
+                            <label class="option-row">
+                                <input type="radio" name="sexual_function_overall" value="1" required>
+                                <span class="custom-radio"></span>
+                                <span class="option-label">عيانة بزاف (1)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="sexual_function_overall" value="2">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">عيانة (2)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="sexual_function_overall" value="3">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">متوسطة (3)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="sexual_function_overall" value="4">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">مزيانة (4)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="sexual_function_overall" value="5">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">مزيانة بزاف (5)</span>
+                            </label>
+                        </div>
+                        <span class="error-message">يرجى اختيار إجابة لهذا السؤال.</span>
+                    </div>
+
+                    <!-- Q8: Grid -->
+                    <div class="input-group grid-group">
+                        <span class="field-label">شحال كيشكل ليك هادشي من مشكل؟ (من 0 لـ 4)</span>
+                        <div class="grid-scroll-container">
+                            <table class="grid-table" data-grid="sexual_problems">
+                                <thead>
+                                    <tr>
+                                        <th>المشكل</th>
+                                        <th>0</th>
+                                        <th>1</th>
+                                        <th>2</th>
+                                        <th>3</th>
+                                        <th>4</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr data-row="desire">
+                                        <td class="row-label">أ الرغبة الجنسية</td>
+                                        <td><input type="radio" name="s_prob_desire" value="0" required></td>
+                                        <td><input type="radio" name="s_prob_desire" value="1"></td>
+                                        <td><input type="radio" name="s_prob_desire" value="2"></td>
+                                        <td><input type="radio" name="s_prob_desire" value="3"></td>
+                                        <td><input type="radio" name="s_prob_desire" value="4"></td>
+                                    </tr>
+                                    <tr data-row="erection">
+                                        <td class="row-label">ب القدرة على االنتصاب</td>
+                                        <td><input type="radio" name="s_prob_erection" value="0" required></td>
+                                        <td><input type="radio" name="s_prob_erection" value="1"></td>
+                                        <td><input type="radio" name="s_prob_erection" value="2"></td>
+                                        <td><input type="radio" name="s_prob_erection" value="3"></td>
+                                        <td><input type="radio" name="s_prob_erection" value="4"></td>
+                                    </tr>
+                                    <tr data-row="orgasm">
+                                        <td class="row-label">ج القدرة على الوصول للنشوة</td>
+                                        <td><input type="radio" name="s_prob_orgasm" value="0" required></td>
+                                        <td><input type="radio" name="s_prob_orgasm" value="1"></td>
+                                        <td><input type="radio" name="s_prob_orgasm" value="2"></td>
+                                        <td><input type="radio" name="s_prob_orgasm" value="3"></td>
+                                        <td><input type="radio" name="s_prob_orgasm" value="4"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <span class="error-message">يرجى الإجابة عن جميع الأسطر في الجدول.</span>
+                    </div>
+
+                    <!-- Q9 -->
+                    <div class="input-group radio-group">
+                        <span class="field-label">بصفة عامة، شحال كانت القدرة الجنسية كتشكل ليك مشكل؟</span>
+                        <div class="options-vertical">
+                            <label class="option-row">
+                                <input type="radio" name="sexual_general_bother" value="1" required>
+                                <span class="custom-radio"></span>
+                                <span class="option-label">ماشي مشكل (1)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="sexual_general_bother" value="2">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">مشكل صغير بزاف (2)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="sexual_general_bother" value="3">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">مشكل صغير (3)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="sexual_general_bother" value="4">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">مشكل متوسط (4)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="sexual_general_bother" value="5">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">مشكل كبير (5)</span>
+                            </label>
+                        </div>
+                        <span class="error-message">يرجى اختيار إجابة لهذا السؤال.</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STEP 5: الحالة الهرمونية والرضا العام -->
+            <section class="form-step" data-step="5" id="step5">
+                <div class="step-title-group">
+                    <span class="step-badge">القسم 5 من 5</span>
+                    <h2 class="step-title">الحالة الهرمونية والرضا العام</h2>
+                    <p class="step-subtitle">فاألسابيع 4 األخيرة، تفكر فصحتك بشكل عام.</p>
+                </div>
+
+                <div class="questions-list">
+                    <!-- Q1 -->
+                    <div class="input-group radio-group">
+                        <span class="field-label">فاألسابيع 4 األخيرة، شحال من مرة حسيتي بالصهدة؟</span>
+                        <div class="options-vertical">
+                            <label class="option-row">
+                                <input type="radio" name="hot_flashes" value="1" required>
+                                <span class="custom-radio"></span>
+                                <span class="option-label">كتر من مرة فالنهار (1)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="hot_flashes" value="2">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">مرة فالنهار (2)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="hot_flashes" value="3">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">كتر من مرة فالسيمانة (3)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="hot_flashes" value="4">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">مرة فالسيمانة (4)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="hot_flashes" value="5">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">نادرًا (5)</span>
+                            </label>
+                        </div>
+                        <span class="error-message">يرجى اختيار إجابة لهذا السؤال.</span>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="input-group radio-group">
+                        <span class="field-label">شحال من مرة حسيتي بآالم وال انتفاخ فالصدر؟</span>
+                        <div class="options-vertical">
+                            <label class="option-row">
+                                <input type="radio" name="breast_pain" value="1" required>
+                                <span class="custom-radio"></span>
+                                <span class="option-label">كتر من مرة فالنهار (1)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="breast_pain" value="5">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">نادرًا (5)</span>
+                            </label>
+                        </div>
+                        <span class="error-message">يرجى اختيار إجابة لهذا السؤال.</span>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="input-group radio-group">
+                        <span class="field-label">شحال من مرة حسيتي بالقنط وال االكتئاب?</span>
+                        <div class="options-vertical">
+                            <label class="option-row">
+                                <input type="radio" name="depression" value="1" required>
+                                <span class="custom-radio"></span>
+                                <span class="option-label">كتر من مرة فالنهار (1)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="depression" value="5">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">نادرًا (5)</span>
+                            </label>
+                        </div>
+                        <span class="error-message">يرجى اختيار إجابة لهذا السؤال.</span>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="input-group radio-group">
+                        <span class="field-label">شحال من مرة حسيتي بالفشلة وال نقص الطاقة؟</span>
+                        <div class="options-vertical">
+                            <label class="option-row">
+                                <input type="radio" name="low_energy" value="1" required>
+                                <span class="custom-radio"></span>
+                                <span class="option-label">كتر من مرة فالنهار (1)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="low_energy" value="5">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">نادرًا (5)</span>
+                            </label>
+                        </div>
+                        <span class="error-message">يرجى اختيار إجابة لهذا السؤال.</span>
+                    </div>
+
+                    <!-- Q5 -->
+                    <div class="input-group radio-group">
+                        <span class="field-label">شحال تبدل الوزن ديالك؟</span>
+                        <div class="options-vertical">
+                            <label class="option-row">
+                                <input type="radio" name="weight_change" value="1" required>
+                                <span class="custom-radio"></span>
+                                <span class="option-label">زدت 5 كيلو وال كتر (1)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="weight_change" value="2">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">زدت قل من 5 كيلو (2)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="weight_change" value="3">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">ما تبدل والو (3)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="weight_change" value="4">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">نقصت قل من 5 كيلو (4)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="weight_change" value="5">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">نقصت 5 كيلو وال كتر (5)</span>
+                            </label>
+                        </div>
+                        <span class="error-message">يرجى اختيار إجابة لهذا السؤال.</span>
+                    </div>
+
+                    <!-- Q6: Grid -->
+                    <div class="input-group grid-group">
+                        <span class="field-label">شحال كيشكل ليك هادشي من مشكل؟ (من 0 لـ 4)</span>
+                        <div class="grid-scroll-container">
+                            <table class="grid-table" data-grid="hormonal_problems">
+                                <thead>
+                                    <tr>
+                                        <th>المشكل</th>
+                                        <th>0</th>
+                                        <th>1</th>
+                                        <th>2</th>
+                                        <th>3</th>
+                                        <th>4</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr data-row="hot_flashes">
+                                        <td class="row-label">أ الصهدة</td>
+                                        <td><input type="radio" name="h_prob_hot" value="0" required></td>
+                                        <td><input type="radio" name="h_prob_hot" value="1"></td>
+                                        <td><input type="radio" name="h_prob_hot" value="2"></td>
+                                        <td><input type="radio" name="h_prob_hot" value="3"></td>
+                                        <td><input type="radio" name="h_prob_hot" value="4"></td>
+                                    </tr>
+                                    <tr data-row="breast">
+                                        <td class="row-label">ب آالم الصدر</td>
+                                        <td><input type="radio" name="h_prob_breast" value="0" required></td>
+                                        <td><input type="radio" name="h_prob_breast" value="1"></td>
+                                        <td><input type="radio" name="h_prob_breast" value="2"></td>
+                                        <td><input type="radio" name="h_prob_breast" value="3"></td>
+                                        <td><input type="radio" name="h_prob_breast" value="4"></td>
+                                    </tr>
+                                    <tr data-row="hair_loss">
+                                        <td class="row-label">ج تساقط شعر الجسم</td>
+                                        <td><input type="radio" name="h_prob_hair" value="0" required></td>
+                                        <td><input type="radio" name="h_prob_hair" value="1"></td>
+                                        <td><input type="radio" name="h_prob_hair" value="2"></td>
+                                        <td><input type="radio" name="h_prob_hair" value="3"></td>
+                                        <td><input type="radio" name="h_prob_hair" value="4"></td>
+                                    </tr>
+                                    <tr data-row="depression">
+                                        <td class="row-label">د االكتئاب</td>
+                                        <td><input type="radio" name="h_prob_dep" value="0" required></td>
+                                        <td><input type="radio" name="h_prob_dep" value="1"></td>
+                                        <td><input type="radio" name="h_prob_dep" value="2"></td>
+                                        <td><input type="radio" name="h_prob_dep" value="3"></td>
+                                        <td><input type="radio" name="h_prob_dep" value="4"></td>
+                                    </tr>
+                                    <tr data-row="energy">
+                                        <td class="row-label">هـ نقص الطاقة</td>
+                                        <td><input type="radio" name="h_prob_energy" value="0" required></td>
+                                        <td><input type="radio" name="h_prob_energy" value="1"></td>
+                                        <td><input type="radio" name="h_prob_energy" value="2"></td>
+                                        <td><input type="radio" name="h_prob_energy" value="3"></td>
+                                        <td><input type="radio" name="h_prob_energy" value="4"></td>
+                                    </tr>
+                                    <tr data-row="weight">
+                                        <td class="row-label">و تبدال الوزن</td>
+                                        <td><input type="radio" name="h_prob_weight" value="0" required></td>
+                                        <td><input type="radio" name="h_prob_weight" value="1"></td>
+                                        <td><input type="radio" name="h_prob_weight" value="2"></td>
+                                        <td><input type="radio" name="h_prob_weight" value="3"></td>
+                                        <td><input type="radio" name="h_prob_weight" value="4"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <span class="error-message">يرجى الإجابة عن جميع الأسطر في الجدول.</span>
+                    </div>
+
+                    <!-- Q7 -->
+                    <div class="input-group radio-group">
+                        <span class="field-label">بصفة عامة، شحال انت راضي على العالج لي خديتي لسرطان البروستات؟</span>
+                        <div class="options-vertical">
+                            <label class="option-row">
+                                <input type="radio" name="treatment_satisfaction" value="1" required>
+                                <span class="custom-radio"></span>
+                                <span class="option-label">ما راضيش بمرة (1)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="treatment_satisfaction" value="2">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">ما راضيش (2)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="treatment_satisfaction" value="3">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">ما بين وبين (3)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="treatment_satisfaction" value="4">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">راضي (4)</span>
+                            </label>
+                            <label class="option-row">
+                                <input type="radio" name="treatment_satisfaction" value="5">
+                                <span class="custom-radio"></span>
+                                <span class="option-label">راضي بزاف (5)</span>
+                            </label>
+                        </div>
+                        <span class="error-message">يرجى اختيار إجابة لهذا السؤال.</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Success State -->
+            <section class="success-state" id="successState">
+                <div class="success-icon-wrapper">
+                    <div class="success-icon-ring"></div>
+                    <i class="fa-solid fa-check success-icon animate-success"></i>
+                </div>
+                <h2 class="step-title text-center">تم إرسال الإجابات بنجاح!</h2>
+                <p class="step-subtitle text-center">نشكرك على وقتك وصراحتك. تم تسجيل بياناتك بأمان في ملفك الطبي لمساعدة فريقك العلاجي في تقييم جودة حياتك بشكل دقيق.</p>
+                
+                <div class="success-actions">
+                    <button type="button" class="btn-primary" id="btnRestart">
+                        <span>تعبئة استبيان جديد</span>
+                        <i class="fa-solid fa-arrow-rotate-left"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Navigation Buttons -->
+            <footer class="form-footer" id="formFooter">
+                <button type="button" class="btn-secondary hidden" id="btnPrev">
+                    <i class="fa-solid fa-arrow-right"></i>
+                    <span>السابق</span>
+                </button>
+                <button type="button" class="btn-primary" id="btnNext">
+                    <span>التالي</span>
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <button type="submit" class="btn-primary hidden" id="btnSubmit">
+                    <span class="btn-text">إرسال الاستبيان</span>
+                    <i class="fa-solid fa-paper-plane btn-icon"></i>
+                    <i class="fa-solid fa-circle-notch fa-spin btn-spinner hidden"></i>
+                </button>
+            </footer>
+        </form>
+    </main>
+
+    <!-- Admin Dashboard Quick Access -->
+    <div class="admin-access">
+        <a href="dashboard.html" class="admin-link">
+            <i class="fa-solid fa-user-doctor"></i>
+            <span>لوحة تحكم الطبيب</span>
+        </a>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

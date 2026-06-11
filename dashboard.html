@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم الطبية | Clinique CO16</title>
+    <!-- Google Fonts: Plus Jakarta Sans & Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <img src="logo.png" alt="Logo" class="sidebar-logo">
+                <span class="sidebar-title">CO16 Portal</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-tab="overview">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Vue d'ensemble</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="patients">
+                    <i class="fa-solid fa-user-injured"></i>
+                    <span>Patients & Réponses</span>
+                </a>
+                <a href="index.html" class="nav-item return-link">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Retour au questionnaire</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="doctor-profile">
+                    <div class="doc-avatar">Dr</div>
+                    <div class="doc-info">
+                        <span class="doc-name">Dr. Bennani</span>
+                        <span class="doc-role">Urologue principal</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="content-header">
+                <div class="header-left">
+                    <h1 class="page-title">Tableau de bord de suivi qualité de vie</h1>
+                    <p class="page-subtitle">Suivi en temps réel des patients atteints du cancer de la prostate</p>
+                </div>
+                <div class="header-right">
+                    <button class="btn-refresh" id="btnRefresh">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                        <span>Actualiser les données</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dashboard Overview Grid -->
+            <div class="dashboard-grid">
+                <!-- KPI cards -->
+                <section class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-icon-wrapper blue">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <div class="kpi-data">
+                            <span class="kpi-label">Total des Patients</span>
+                            <h2 class="kpi-value" id="kpiTotalPatients">-</h2>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-icon-wrapper green">
+                            <i class="fa-solid fa-heart-pulse"></i>
+                        </div>
+                        <div class="kpi-data">
+                            <span class="kpi-label">Qualité de Vie Moyenne</span>
+                            <h2 class="kpi-value" id="kpiAvgQoL">-</h2>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon-wrapper yellow">
+                            <i class="fa-solid fa-droplet-slash"></i>
+                        </div>
+                        <div class="kpi-data">
+                            <span class="kpi-label">Santé Urinaire Moyenne</span>
+                            <h2 class="kpi-value" id="kpiAvgUrinary">-</h2>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon-wrapper purple">
+                            <i class="fa-solid fa-bed"></i>
+                        </div>
+                        <div class="kpi-data">
+                            <span class="kpi-label">Santé Sexuelle Moyenne</span>
+                            <h2 class="kpi-value" id="kpiAvgSexual">-</h2>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Chart Panels -->
+                <section class="charts-row">
+                    <div class="chart-container card-panel">
+                        <div class="panel-header">
+                            <h3 class="panel-title">Évolution des scores cliniques</h3>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="trendChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container card-panel">
+                        <div class="panel-header">
+                            <h3 class="panel-title">Répartition par niveau de sévérité</h3>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="distributionChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Submissions/Patients Table Section -->
+                <section class="table-section card-panel">
+                    <div class="panel-header table-controls">
+                        <div class="controls-left">
+                            <h3 class="panel-title">Liste des questionnaires soumis</h3>
+                            <div class="search-box">
+                                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                                <input type="text" id="searchInput" placeholder="Rechercher par nom de patient...">
+                            </div>
+                        </div>
+                        <div class="controls-right">
+                            <select id="filterSeverity" class="filter-select">
+                                <option value="all">Tous les niveaux de sévérité</option>
+                                <option value="mild">Symptômes légers (Score > 70%)</option>
+                                <option value="moderate">Symptômes modérés (Score 40-70%)</option>
+                                <option value="severe">Symptômes sévères (Score < 40%)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Patients Table -->
+                    <div class="table-wrapper">
+                        <table class="submissions-table">
+                            <thead>
+                                <tr>
+                                    <th>Patient</th>
+                                    <th>Date de Naissance</th>
+                                    <th>Date de Soumission</th>
+                                    <th>Score Urinaire</th>
+                                    <th>Score Intestinal</th>
+                                    <th>Score Sexuel</th>
+                                    <th>QoL Index</th>
+                                    <th>Sévérité</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableBody">
+                                <!-- Dynamic Rows injected via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Patient Details Slide-out Drawer -->
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <div class="drawer" id="drawerPanel">
+        <div class="drawer-header">
+            <div class="drawer-header-info">
+                <h2 class="drawer-patient-name" id="drawerPatientName">-</h2>
+                <p class="drawer-patient-meta" id="drawerPatientMeta">-</p>
+            </div>
+            <button class="btn-close-drawer" id="btnCloseDrawer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="drawer-content" id="drawerContent">
+            <!-- Dynamic Clinical Report Injected Here -->
+        </div>
+    </div>
+
+    <script type="module" src="dashboard.js"></script>
+</body>
+</html>
