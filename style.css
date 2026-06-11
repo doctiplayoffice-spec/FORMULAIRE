@@ -332,9 +332,20 @@ body.loaded .form-container {
 }
 
 @media (max-width: 600px) {
+    body {
+        padding: 0;
+        align-items: flex-start;
+        background-attachment: scroll;
+    }
+
     .form-container {
-        padding: 24px 16px;
-        border-radius: var(--radius-md);
+        width: 100%;
+        max-width: 100%;
+        min-height: 100dvh;
+        border-radius: 0;
+        padding: 24px 16px 130px;
+        box-shadow: none;
+        border: none;
     }
 }
 
@@ -385,14 +396,7 @@ body.loaded .form-container {
     transition: height var(--transition-fast);
 }
 
-@media (max-width: 600px) {
-    .custom-logo {
-        height: 36px;
-    }
-    .brand-name {
-        font-size: 20px;
-    }
-}
+
 
 /* --- Step Indicators (SaaS Style Pills) --- */
 .steps-indicators {
@@ -451,28 +455,7 @@ body.loaded .form-container {
     color: var(--success);
 }
 
-@media (max-width: 768px) {
-    .steps-indicators {
-        gap: 8px;
-    }
-    .indicator-label {
-        font-size: 11px;
-    }
-}
 
-@media (max-width: 600px) {
-    /* Mute non-active labels on small mobile screens to prevent text overlap */
-    .indicator-label {
-        display: none;
-    }
-    .step-indicator.active .indicator-label {
-        display: block;
-        font-size: 12px;
-        margin-top: 4px;
-        text-align: center;
-        width: 100%;
-    }
-}
 
 /* --- Progress Bar --- */
 .progress-bar-container {
@@ -1036,6 +1019,168 @@ button {
 
 .text-center {
     text-align: center;
+}
+
+/* ==========================================================================
+   MOBILE RESPONSIVE — SMARTPHONE PREMIUM (MOBILE-FIRST UNIFIED)
+   Breakpoints: 768px tablet | 600px large phone | 480px phone | 390px small phone
+   ========================================================================== */
+
+/* --- 768px: Tablet --- */
+@media (max-width: 768px) {
+    body {
+        padding: 16px;
+        align-items: flex-start;
+    }
+
+    .form-container {
+        max-width: 100%;
+        padding: 32px 28px 110px;
+    }
+
+    .step-title { font-size: 24px; }
+    .field-label { font-size: 16px; }
+    .option-label { font-size: 15px; }
+
+    .steps-indicators { gap: 10px; }
+    .indicator-label { font-size: 11px; }
+}
+
+/* --- 600px: Large Phone (full screen card) --- */
+@media (max-width: 600px) {
+    body {
+        padding: 0;
+        align-items: flex-start;
+        background-attachment: scroll;
+    }
+
+    .form-container {
+        width: 100%;
+        max-width: 100%;
+        min-height: 100dvh;
+        border-radius: 0;
+        padding: 24px 18px 130px;
+        box-shadow: none;
+        border: none;
+        background-color: rgba(255,255,255,0.97);
+    }
+
+    /* Header tighter */
+    .form-header { gap: 18px; margin-bottom: 24px; }
+    .brand-name { font-size: 18px; }
+    .custom-logo { height: 32px; }
+
+    /* Step bars only — hide all labels, show only active */
+    .steps-indicators { gap: 6px; }
+    .step-indicator::before { height: 5px; }
+    .indicator-label { display: none; }
+    .step-indicator.active .indicator-label {
+        display: block;
+        font-size: 12px;
+        margin-top: 4px;
+        text-align: center;
+        white-space: normal;
+        line-height: 1.3;
+    }
+
+    /* Step content */
+    .step-title-group { margin-bottom: 20px; }
+    .step-title { font-size: 22px; }
+    .step-subtitle { font-size: 14px; line-height: 1.6; }
+    .step-badge { font-size: 12px; padding: 5px 12px; }
+    .questions-list { gap: 28px; }
+    .field-label { font-size: 15px; }
+
+    /* Radio cards: bigger tap targets */
+    .option-row {
+        padding: 16px 16px;
+        min-height: 54px;
+        gap: 14px;
+    }
+    .option-label { font-size: 14px; }
+    .custom-radio { width: 20px; height: 20px; flex-shrink: 0; }
+
+    /* Text / date inputs — 16px prevents iOS zoom */
+    .input-wrapper input[type="text"],
+    .input-wrapper input[type="date"] {
+        padding: 16px 50px 16px 16px;
+        font-size: 16px;
+        border-radius: var(--radius-sm);
+    }
+
+    /* Grid tables: force horizontal scroll + hint badge */
+    .grid-scroll-container {
+        position: relative;
+        -webkit-overflow-scrolling: touch;
+    }
+    .grid-scroll-container::before {
+        content: '← اسحب للتمرير';
+        display: block;
+        text-align: center;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--primary);
+        background: var(--primary-light);
+        padding: 4px 12px;
+        border-radius: var(--radius-full);
+        margin-bottom: 8px;
+        opacity: 0.9;
+    }
+    .grid-table th { font-size: 12px; padding: 10px 8px; white-space: nowrap; }
+    .grid-table td { padding: 10px 8px; }
+    .grid-table .row-label { min-width: 140px; font-size: 13px; }
+    .grid-table td input[type="radio"] { width: 20px; height: 20px; }
+
+    /* Sticky footer navigation bar */
+    .form-footer {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        margin: 0;
+        padding: 14px 20px;
+        border-top: 1px solid var(--light-400);
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        z-index: 100;
+        border-radius: 0;
+        box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.10);
+    }
+
+    /* Buttons fill the footer */
+    .btn-primary,
+    .btn-secondary {
+        flex: 1;
+        padding: 15px 16px;
+        font-size: 15px;
+        border-radius: var(--radius-sm);
+        max-width: none;
+        justify-content: center;
+    }
+}
+
+/* --- 390px: iPhone SE / small phones --- */
+@media (max-width: 390px) {
+    .form-container { padding: 20px 14px 126px; }
+    .step-title { font-size: 20px; }
+    .step-badge { font-size: 11px; padding: 4px 10px; }
+    .field-label { font-size: 14px; }
+    .option-label { font-size: 13px; }
+    .option-row { padding: 14px 12px; }
+    .btn-primary, .btn-secondary { font-size: 14px; padding: 13px 12px; }
+    .grid-table .row-label { min-width: 120px; font-size: 12px; }
+}
+
+/* --- Dark mode: sticky footer --- */
+@media (prefers-color-scheme: dark) and (max-width: 600px) {
+    .form-container {
+        background-color: rgba(15, 23, 42, 0.97);
+    }
+    .form-footer {
+        background: rgba(15, 23, 42, 0.95);
+        border-top-color: rgba(51, 65, 85, 0.6);
+    }
 }
 
 

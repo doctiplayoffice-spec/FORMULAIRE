@@ -2,14 +2,15 @@
 import { getFirestore, collection, addDoc, getDocs, query, orderBy, serverTimestamp, doc, runTransaction } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 
-// TODO: Remplacez cette configuration par les clés de votre propre projet Firebase.
+// Configuration Firebase — Projet patientForm
 const firebaseConfig = {
-    apiKey: "VOTRE_API_KEY",
-    authDomain: "VOTRE_AUTH_DOMAIN",
-    projectId: "VOTRE_PROJECT_ID",
-    storageBucket: "VOTRE_STORAGE_BUCKET",
-    messagingSenderId: "VOTRE_MESSAGING_SENDER_ID",
-    appId: "VOTRE_APP_ID"
+    apiKey: "AIzaSyDH54AMwo-2pOJOp7SHsUK6lQG-xFv1oN8",
+    authDomain: "patientform-d087f.firebaseapp.com",
+    projectId: "patientform-d087f",
+    storageBucket: "patientform-d087f.firebasestorage.app",
+    messagingSenderId: "911315243364",
+    appId: "1:911315243364:web:4a8331ca78626f69326a71",
+    measurementId: "G-MDWL02V486"
 };
 
 // Initialiser Firebase
@@ -128,7 +129,7 @@ export async function updateDailyAnalytics(data) {
     const todayStr = data.metadata?.todayDate || new Date().toISOString().split('T')[0];
     const analysis = calculateClinicalScores(data);
 
-    if (firebaseConfig.apiKey === "VOTRE_API_KEY") {
+    if (false) {
         // Mode simulation (LocalStorage)
         const currentSimStr = localStorage.getItem('simulated_daily_analytics') || '{}';
         const analyticsObj = JSON.parse(currentSimStr);
@@ -216,7 +217,7 @@ export async function updateDailyAnalytics(data) {
  * @returns {Promise<Array>}
  */
 export async function getDailyAnalytics() {
-    if (firebaseConfig.apiKey === "VOTRE_API_KEY") {
+    if (false) {
         // Simulation locale
         const currentSimStr = localStorage.getItem('simulated_daily_analytics') || '{}';
         const analyticsObj = JSON.parse(currentSimStr);
@@ -253,7 +254,7 @@ export async function getDailyAnalytics() {
 export async function saveSubmission(data) {
     try {
         let subId;
-        if (firebaseConfig.apiKey === "VOTRE_API_KEY") {
+        if (false) {
             console.warn("Firebase n'est pas encore configuré. Simulation de l'enregistrement...");
             subId = await new Promise((resolve) => {
                 setTimeout(() => {
@@ -293,7 +294,7 @@ export async function saveSubmission(data) {
  */
 export async function getSubmissions() {
     try {
-        if (firebaseConfig.apiKey === "VOTRE_API_KEY") {
+        if (false) {
             const localSimStr = localStorage.getItem('simulated_submissions');
             let localSim = [];
             if (localSimStr) {
